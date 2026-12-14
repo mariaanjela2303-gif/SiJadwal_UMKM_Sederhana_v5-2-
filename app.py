@@ -128,15 +128,28 @@ def critical_ids(result):
     }
 
 
+
 def sample_rows():
     file_path = ROOT / "data" / "aktivitas.csv"
+
     if not file_path.exists():
         st.error("File data/aktivitas.csv tidak ditemukan.")
         st.stop()
-    with open(file_path, "r", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+
+        rows = [
+            row for row in reader
+            if row.get("id")
+            and row.get("nama")
+            and row["id"].strip()
+            and row["nama"].strip()
+        ]
+
     clean, _pred, _succ, _order = validate(rows)
     return clean
+
 
 
 
